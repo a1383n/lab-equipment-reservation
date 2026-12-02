@@ -82,3 +82,10 @@ class BookingTests(unittest.TestCase):
             item = ReservationRepository(connection).insert(1, "student-a", start, end)
         reply = self.client.post(f"/reservations/{item.id}/cancel", headers=self.alice)
         self.assertEqual((reply.status_code, reply.json["error"]), (409, "reservation_already_started"))
+
+    def test_cancelled_reservation_survives_app_restart(self):
+        item = self.client.post("/reservations", headers=self.alice, json=self.payload()).json
+        self.client.post(f"/reservations/{item['id']}/cancel", headers=self.alice)
+        restarted = create_app({"TESTING": True, "DATABASE": self.app.config["DATABASE"]})
+        items = restarted.test_client().get("/reservations", headers=self.alice).json["reservations"]
+        self.assertEqual([(row["id"], row["status"]) for row in items], [(item["id"], "cancelled")])
