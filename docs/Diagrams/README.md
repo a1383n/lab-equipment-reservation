@@ -1,6 +1,6 @@
 # نمودارهای تحلیل و طراحی
 
-نمودارها با Mermaid ساخته شده‌اند و در GitHub قابل مشاهده‌اند. هر دیاگرام به رفتار نسخهٔ اولیه اشاره دارد.
+نمودارها با Mermaid ساخته شده‌اند و در GitHub قابل مشاهده‌اند. در نمودارهای توالی، مرورگر به نمایندگی از دانشجو پیام‌های HTTP را می‌فرستد. انتخاب سارا یا علی تنها حساب آزمایشی را عوض می‌کند و نقش تازه‌ای ایجاد نمی‌کند. [نمودار معماری](../Design/Architecture.md) جایگاه مرورگر را نشان می‌دهد.
 
 ## Use Case
 
@@ -100,7 +100,7 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-    actor Student as دانشجو
+    actor Student as مرورگر دانشجو
     participant HTTP as Flask Controller
     participant Service as BookingService
     participant Repo as ReservationRepository
@@ -136,7 +136,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    actor Student as دانشجو
+    actor Student as مرورگر دانشجو
     participant HTTP as Flask Controller
     participant Service as BookingService
     participant Repo as ReservationRepository

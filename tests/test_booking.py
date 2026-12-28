@@ -18,6 +18,14 @@ class BookingTests(unittest.TestCase):
         self.bob = {"Authorization": "Bearer student-b-demo"}
         self.start = datetime.now(timezone.utc) + timedelta(days=1)
 
+    def test_browser_entry(self):
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("ثبت رزرو", page.get_data(as_text=True))
+        with self.client.get("/static/app.js") as asset:
+            self.assertEqual(asset.status_code, 200)
+        self.assertEqual(self.client.get("/reservations").status_code, 401)
+
     def payload(self, start=None, equipment=1):
         start = start or self.start
         return {

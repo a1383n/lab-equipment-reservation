@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رزرو تجهیزات آزمایشگاه</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><nav>
+  <strong><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#087768"/><path d="M5 21h7l4-11 7 20 4-9h8" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round"/></svg>آزمایشگاه الکترونیک</strong>
+  <label>حساب آزمایشی
+    <select id="user"><option value="a">سارا</option><option value="b">علی</option></select>
+  </label>
+</nav></header>
+<main>
+  <div class="hero"><span id="today"></span><h1>رزرو تجهیزات آزمایشگاه</h1></div>
+  <div class="columns">
+    <form>
+      <h2>نوبت جدید</h2>
+      <label>دستگاه<select id="equipment" required></select></label>
+      <label>تاریخ رزرو <small id="persian"></small><input type="date" id="day" required></label>
+      <div class="times">
+        <label>شروع<input type="time" id="start" required value="10:00"></label>
+        <label>پایان<input type="time" id="end" required value="11:00"></label>
+      </div>
+      <small id="zone"></small>
+      <button id="submit" disabled>ثبت رزرو</button>
+      <div id="message" role="status"></div>
+    </form>
+    <section>
+      <div class="row"><h2>رزروهای من</h2><button id="refresh">به‌روزرسانی ↻</button></div>
+      <div id="history" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<dialog>
+  <h2>این نوبت را لغو می‌کنید؟</h2>
+  <p id="details"></p>
+  <div class="row"><button id="cancel">لغو نوبت</button><button id="back">انصراف</button></div>
+</dialog>
+</body></html>

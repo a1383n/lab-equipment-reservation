@@ -2,7 +2,7 @@ from dataclasses import asdict
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, g, request
+from flask import Flask, g, request, render_template
 
 from .repository import initialize
 from .service import BookingError, BookingService
@@ -24,7 +24,7 @@ def create_app(test_config=None):
 
     @app.before_request
     def identify_student():
-        if request.endpoint is None:
+        if request.endpoint in (None, "index", "static"):
             return
         scheme, _, token = request.headers.get("Authorization", "").partition(" ")
         g.student = app.config["DEMO_USERS"].get(token)
@@ -45,6 +45,10 @@ def create_app(test_config=None):
     @app.errorhandler(413)
     def body_too_large(_error):
         return {"error": "body_too_large"}, 413
+
+    @app.get("/")
+    def index():
+        return render_template("index.html")
 
     @app.get("/equipment")
     def equipment():
